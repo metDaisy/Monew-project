@@ -19,7 +19,6 @@
   MongoDB 및 PostgreSQL 백업 및 복구 시스템
 
   - **프로젝트 기간**: 2026.04.14 ~ 2026.05.08
-  - **배포 주소**: http://54.180.105.89/
 
   <br>
 
@@ -40,10 +39,11 @@
   - **Backend**: Spring Boot 3.5, Spring Data JPA, Spring Batch, QueryDSL
   - **Database**: PostgreSQL 16, MongoDB Atlas
   - **Infra**: AWS ECS(EC2), RDS, ECR, S3, GitHub Actions, Docker
-  - **Monitoring**: Spring Actuator, Prometheus
+  - **Monitoring**: Spring Actuator, Prometheus, Grafana, cAdvisor
   - **Docs**: Swagger (SpringDoc OpenAPI)
   - **Test**: JUnit5, Testcontainers, Instancio, JaCoCo
-  - **공통 Tool**: Git & Github, Discord, Notion
+  - **Load-Test**: k6, Spring JDBC
+  - **공통 Tool**: Git & GitHub, Discord, Notion
 
   <br>
 
@@ -106,7 +106,8 @@
 
   <br>
 
- ## 📂 파일 구조
+<details>
+<summary> ## 📂 파일 구조</summary>
 
 ```
 src/main/java/com/springboot/monew                                              
@@ -417,6 +418,8 @@ src/main/java/com/springboot/monew
           ├── UserActivityUpdateService.java                                                   
           └── UserService.java
 ```
+
+</details>
 
   <br>
 

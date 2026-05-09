@@ -1,9 +1,8 @@
 services:
-  k6:
-    image: grafana/k6:latest
-    container_name: monew-load-test
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+  monew-k6:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monew-k6
     volumes:
-      - ./:/test
-    command: run /test/dist/main.js
+      - ./:/app
