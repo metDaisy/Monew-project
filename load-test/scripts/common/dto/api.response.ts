@@ -7,6 +7,12 @@ export interface CursorResponse<T> {
   totalElements: number;
 }
 
+export interface UserResponse {
+  id: string;
+  email: string;
+  password: string;
+}
+
 type ArticleSourceType = 'NAVER' | 'HANKYUNG' | 'CHOSUN' | 'YEONHAP';
 
 export type ArticleSourceResponse = ArticleSourceType[];

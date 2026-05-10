@@ -1,5 +1,5 @@
 services:
-  monew-k6:
+  k6:
     build:
       context: .
       dockerfile: Dockerfile
