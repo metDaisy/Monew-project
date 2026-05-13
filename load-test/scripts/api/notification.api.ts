@@ -1,12 +1,11 @@
-import {cursorApi} from "@/common/api/cursor.api";
-import ApiConfig from "@/config/api.config";
-import {UserDto} from "@/common/dto/entity.dto";
-import {getTag} from "@/common/utils/common";
+import { cursorApi } from '@/common/api/cursor.api';
+import ApiConfig from '@/config/api.config';
+import { getTag } from '@/common/utils/common.utils';
 
-export function readNotifications(userDto: UserDto): void {
+export function readNotifications(userId: string): void {
   cursorApi({
     url: ApiConfig.url.getNotification,
-    userId: userDto.id,
-    tag: getTag(ApiConfig.tag.getNotification)
+    userId: userId,
+    tag: getTag(ApiConfig.tag.getNotification),
   });
 }

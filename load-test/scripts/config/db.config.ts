@@ -1,15 +1,13 @@
 const DBConfig = {
   postgres: {
-    url: postgresUrl(),
-    username: "monew",
-    password: "monew123",
-    dbName: "monew",
-    host: "db",
+    username: 'monew',
+    password: 'monew123',
+    dbName: 'monew',
+    host: 'db',
+    get url(): string {
+      return `postgres://${this.username}:${this.password}@${this.host}:5432/${this.dbName}?sslmode=disable`;
+    },
   },
-}
-
-function postgresUrl(): string {
-  return `postgres://${DBConfig.postgres.username}:${DBConfig.postgres.password}@${DBConfig.postgres.host}:5432/${DBConfig.postgres.dbName}?sslmode=disable`
-}
+};
 
 export default DBConfig;

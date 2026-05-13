@@ -4,6 +4,8 @@
   "description": "Monew 부하 테스트 프로젝트",
   "devDependencies": {
     "@types/k6": "^0.50.0",
+    "eslint": "^10.3.0",
+    "prettier": "^3.8.3",
     "ts-loader": "^9.5.7",
     "typescript": "^6.0.3"
   }

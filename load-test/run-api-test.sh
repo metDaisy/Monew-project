@@ -2,7 +2,7 @@
 
 REPORT_FILE="load_test_summary.txt"
 
-for script in ./load-test/scripts/main/api/*.ts; do
+for script in ./scripts/main/api/*.ts; do
 
   filename=$(basename -- "$script")
 
@@ -13,6 +13,6 @@ for script in ./load-test/scripts/main/api/*.ts; do
 
   echo "🎯 테스트 시작: $filename"
 
-  docker run --rm -v "$(pwd)/load-test:/app" -w /app monew-k6 "scripts/main/api/$filename" --no-color | tee -a $REPORT_FILE
+  MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd):/app" -w /app monew-k6 "scripts/main/api/$filename" --no-color | tee -a $REPORT_FILE
 
 done
