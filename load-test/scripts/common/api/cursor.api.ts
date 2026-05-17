@@ -22,7 +22,7 @@ export function cursorApi(request: GetRequest, count?: number | null): void {
     count--;
     hasNext = result.hasNext;
     cursor = result.nextCursor;
-    after = result.nextAfter;
+    after = result.nextAfter + 'Z';
     limit = randomIntBetween(1, 30);
     url = resolveUrl(request.url, {
       '{cursor}': cursor,

@@ -55,7 +55,9 @@ function parseMetricsToScenarios(metrics: any): Record<string, ApiMetric[]> {
         (metrics[key.replace('http_req_duration', 'http_req_failed')] as any)?.values || {};
 
       const scenarioTps =
-        (metrics[`iterations{scenario:${scenarioName}}`] as any)?.values?.rate || 0;
+        (metrics[`iterations{scenario:${scenarioName}}`] as any)?.values?.rate ||
+        (metrics['iterations'] as any)?.values?.rate ||
+        0;
 
       scenarios[scenarioName].push({
         api: apiName,
@@ -84,7 +86,9 @@ function calculateGlobalSummary(
   for (const [name, apis] of Object.entries(scenarios)) {
     if (name === 'data_generation') continue; // 제외 시나리오
 
-    if (apis.length > 0) totalTps += apis[0].tps;
+    if (apis.length > 0 && totalTps === 0) {
+      totalTps = apis[0].tps;
+    }
 
     apis.forEach((api) => {
       totalRps += api.rps;

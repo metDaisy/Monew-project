@@ -1,4 +1,4 @@
-const baseApi = "http://host.docker.internal:8080/api";
+const baseApi = 'http://host.docker.internal:8080/api';
 
 const ApiConfig = {
   url: {
@@ -14,23 +14,23 @@ const ApiConfig = {
     getArticles: `${baseApi}/articles?orderBy=publishDate&direction=DESC&cursor={cursor}&after={after}&limit={limit}`,
     getArticle: `${baseApi}/articles/{articleId}`,
     getSource: `${baseApi}/articles/sources`,
-    postArticleView: `${baseApi}/articles/{articleId}/article-views`
+    postArticleView: `${baseApi}/articles/{articleId}/article-views`,
   },
   tag: {
-    postUser: "POST /api/users",
-    login: "POST /api/users/login",
-    getComment: "GET /api/comments",
-    postComment: "POST /api/comments",
-    postCommentLike: "POST /api/comments/{commentId}/comment-likes",
-    getInterest: "GET /api/interests",
-    postInterest: "POST /api/interests",
-    postSubscription: "POST /api/{interestId}/subscriptions",
-    getNotification: "GET /api/notifications",
-    getArticle: "GET /api/articles/{articleId}",
-    getArticles: "GET /api/articles",
-    getSource: "GET /api/articles/sources",
-    postArticleView: "POST /api/articles/{articleId}/article-views"
-  }
-}
+    postUser: 'POST_users',
+    login: 'POST_users_login',
+    getComment: 'GET_comments',
+    postComment: 'POST_comments',
+    postCommentLike: 'POST_comment_likes',
+    getInterest: 'GET_interests',
+    postInterest: 'POST_interests',
+    postSubscription: 'POST_subscriptions',
+    getNotification: 'GET_notifications',
+    getArticles: 'GET_articles',
+    getArticle: 'GET_article_detail',
+    getSource: 'GET_article_sources',
+    postArticleView: 'POST_article_views',
+  },
+};
 
 export default ApiConfig;

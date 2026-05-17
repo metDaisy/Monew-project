@@ -1,5 +1,5 @@
 import http from 'k6/http';
-import {ApiException} from "@/common/exception/api.exception";
+import { ApiException } from '@/common/exception/api.exception';
 
 export function post<T>(url: string, body: any, userId?: string | null, tag?: string): T {
   const payload = body ? JSON.stringify(body) : '';
@@ -7,7 +7,7 @@ export function post<T>(url: string, body: any, userId?: string | null, tag?: st
     headers: getHeader(userId),
   };
   if (tag) {
-    params.tags = {name: tag};
+    params.tags = { name: tag };
   }
   const res = http.post(url, payload, params);
   if (res.status === 200 || res.status === 201) {
@@ -21,7 +21,7 @@ export function get<T>(url: string, userId?: string | null, tag?: string): T {
     headers: getHeader(userId),
   };
   if (tag) {
-    params.tags = {name: tag};
+    params.tags = { name: tag };
   }
   const res = http.get(url, params);
   if (res.status === 200 || res.status === 201) {
@@ -32,7 +32,7 @@ export function get<T>(url: string, userId?: string | null, tag?: string): T {
 
 function getHeader(userId?: string | null): Record<string, string> {
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
   };
   if (userId) {
     headers['Monew-Request-User-ID'] = userId;

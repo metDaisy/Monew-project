@@ -2,6 +2,12 @@
   "name": "monew-load-test",
   "version": "1.0.0",
   "description": "Monew 부하 테스트 프로젝트",
+  "scripts": {
+    "k6": "docker run --network sb10-monew-team2_default --rm -v \"/$PWD:/app\" load-test-k6",
+    "test:api": "npm run k6 -- scripts/main/api/notification.test.ts",
+    "set-bash": "npm config set script-shell \"C:\\\\Program Files\\\\Git\\\\bin\\\\bash.exe\"",
+    "build": "docker build -t load-test-k6 ."
+  },
   "devDependencies": {
     "@types/k6": "^0.50.0",
     "eslint": "^10.3.0",

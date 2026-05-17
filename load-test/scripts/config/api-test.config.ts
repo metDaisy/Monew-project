@@ -6,12 +6,12 @@ export const ApiOptions: Options = {
   scenarios: {
     common_api_test: {
       executor: 'shared-iterations',
-      vus: 10,
-      iterations: 1000,
+      vus: 100,
+      iterations: 100000,
       maxDuration: '10m',
     },
   },
-  thresholds: generateThresholds(Object.values(ApiConfig.tag)),
+  thresholds: generateThresholds(Object.values(ApiConfig.tag), ['common_api_test']),
   summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
 };
 
